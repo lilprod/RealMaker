@@ -1,2 +1,2 @@
-// Squelette : écrans de l'éditeur. À remplir en phase 1 ou 2.
-export {};
+export { newProject, RealMakerApp, type RealMakerAppProps } from "./App.tsx";
+export type { Language } from "./i18n/index.tsx";

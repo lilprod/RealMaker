@@ -7,8 +7,9 @@
     ".": "./src/index.ts"
   },
   "scripts": {
+    "demo": "vite test/demo --config vite.config.ts",
     "typecheck": "tsc -p .",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run"
   },
   "dependencies": {
     "@realmaker/contracts": "workspace:*",
