@@ -12,7 +12,8 @@
         "noSkippedTests": "error",
         "noExplicitAny": "error"
       },
-      "style": { "noNonNullAssertion": "error", "useImportType": "error" }
+      "style": { "noNonNullAssertion": "error", "useImportType": "error" },
+      "nursery": { "noFloatingPromises": "error" }
     }
   },
   "overrides": [

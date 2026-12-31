@@ -13,10 +13,12 @@ function fitsSource(asset: MediaAsset | undefined, sourceInUs: number, durationU
   return typeof asset?.durationUs !== "number" || sourceInUs + durationUs * speed <= asset.durationUs + 1;
 }
 
+/** Un glissement enchaîne des centaines de rognages, dont les arrondis s'ajoutent : marge imperceptible. */
+const DRIFT_US = 1000;
+
 /** Point d'entrée le plus proche de `exactUs` ; l'arrondi ne doit pas faire dépasser la fin de la source. */
 function roundSourceIn(asset: MediaAsset | undefined, exactUs: number, durationUs: number, speed: number): number {
-  // Moins d'une microseconde avant le début : simple reste d'arrondi.
-  const rounded = exactUs > -1 && exactUs < 0 ? 0 : Math.round(exactUs);
+  const rounded = exactUs < 0 && exactUs > -DRIFT_US ? 0 : Math.round(exactUs);
   return rounded > 0 && !fitsSource(asset, rounded, durationUs, speed) ? rounded - 1 : rounded;
 }
 
