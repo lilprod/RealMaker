@@ -11,6 +11,13 @@ import { z } from "zod";
 
 export const SCHEMA_VERSION = 1;
 
+/**
+ * Dépassement admis à la fin d'une source. `sourceInUs` et `durationUs` sont arrondis à la microseconde,
+ * l'erreur sur la durée étant multipliée par la vitesse : 2,5 µs au pire, à ×4.
+ * Constante exprès : si elle suivait la vitesse, ralentir un clip valide pourrait le rendre invalide.
+ */
+export const SOURCE_TOLERANCE_US = 3;
+
 const Id = z.string().min(1);
 const TimeUs = z.int().nonnegative();
 const DurationUs = z.int().positive();
@@ -244,8 +251,7 @@ export const ProjectSchema = z
         if (!asset) return fail(`Média inconnu : ${clip.mediaId}`, [...path, "mediaId"]);
         if (clip.type === "audio" && !asset.hasAudio) fail("Média sans son", [...path, "mediaId"]);
         if (clip.type === "media" && asset.kind === "audio") fail("Média sans image", [...path, "mediaId"]);
-        // Tolérance d'une microseconde : durationUs est arrondi quand speed ≠ 1.
-        if (asset.durationUs !== null && clip.sourceInUs + clip.durationUs * clip.speed > asset.durationUs + 1)
+        if (asset.durationUs !== null && clip.sourceInUs + clip.durationUs * clip.speed > asset.durationUs + SOURCE_TOLERANCE_US)
           fail("Le clip dépasse la fin de sa source", path);
       });
     });

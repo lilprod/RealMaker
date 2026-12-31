@@ -37,6 +37,14 @@ test("un projet valide survit à un aller-retour JSON", () => {
   expect(ProjectSchema.parse(JSON.parse(JSON.stringify(p)))).toEqual(p);
 });
 
+test("un clip entier arrondi au plus proche est accepté à toute vitesse", () => {
+  for (let speed = 0.25; speed <= 4; speed += 0.01) {
+    const durationUs = Math.round((10 * S) / speed);
+    expect(errors(project([clip("a", 0, { speed, durationUs })])), String(speed)).toEqual([]);
+  }
+  expect(errors(project([clip("a", 0, { speed: 4, durationUs: 2.5 * S + 2 })]))).toHaveLength(1);
+});
+
 test.each<[string, Project]>([
   ["Clips non triés ou qui se chevauchent", project([clip("a", 0), clip("b", S)])],
   ["Média inconnu : x", project([clip("a", 0, { mediaId: "x" })])],

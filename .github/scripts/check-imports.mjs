@@ -2,6 +2,7 @@
  * Contrôle les imports entre modules (CLAUDE.md, « Règles communes ») :
  * - un module n'importe que `contracts` ; `editor` peut aussi importer `ui` ; `contracts` n'importe personne ;
  * - `apps/` et `tests/` peuvent tout importer, sauf une application ;
+ * - les tests d'`editor` peuvent importer `core`, pour essayer l'interface avec le vrai magasin ;
  * - `fixtures` est réservé aux tests et aux applications ;
  * - aucun chemin relatif ne sort de son module.
  */
@@ -22,6 +23,7 @@ function refusal(from, to, inTest, apps) {
   if (to === `${SCOPE}contracts`) return null;
   if (from.dir.startsWith("apps") || from.dir === "tests") return null;
   if (from.name === `${SCOPE}editor` && to === `${SCOPE}ui`) return null;
+  if (inTest && from.name === `${SCOPE}editor` && to === `${SCOPE}core`) return null;
   if (to === `${SCOPE}fixtures`) return inTest ? null : "fixtures est réservé aux tests et aux applications";
   return "passer par @realmaker/contracts";
 }

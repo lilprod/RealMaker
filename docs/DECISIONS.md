@@ -11,3 +11,6 @@
 | 7 | Transition portée par le clip entrant, sans chevauchement | Format plus simple à valider ; voir `TransitionSchema` |
 | 8 | Comptes, cloud et abonnements après la publication | Inutiles pour prouver la valeur du produit |
 | 9 | Français et anglais dès le départ | Ajouter la traduction après coup oblige à reprendre tous les écrans |
+| 10 | Changer la vitesse garde l'extrait source et adapte la durée | C'est ce qu'attend l'utilisateur ; l'interface décale la suite dans le même `batch` |
+| 11 | Historique limité à 1 000 étapes | Mémoire bornée, sans gêne en pratique |
+| 12 | Tolérance de fin de source constante, 3 µs | Avec 1 µs, un clip entier accéléré était refusé ; avec une tolérance liée à la vitesse, le ralentir échouait |

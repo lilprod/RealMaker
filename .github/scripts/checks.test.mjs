@@ -52,6 +52,7 @@ for (const [title, path, content] of [
   ["sous-chemin", "packages/core/src/a.ts", 'import "@realmaker/ui/button";'],
   ["chemin relatif sortant", "packages/core/src/a.ts", 'import "../../ui/src/index.ts";'],
   ["fixtures hors des tests", "packages/core/src/a.ts", 'import "@realmaker/fixtures";'],
+  ["editor vers core hors des tests", "packages/editor/src/a.ts", 'import "@realmaker/core";'],
   ["ui vers editor", "packages/ui/src/a.ts", 'import "@realmaker/editor";'],
   ["contracts vers un module", "packages/contracts/src/a.ts", 'import "@realmaker/core";'],
   ["module vers application", "packages/core/src/a.ts", 'import "@realmaker/web";'],

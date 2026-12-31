@@ -12,6 +12,7 @@ export type ClipPatch = {
   /** null supprime la transition. */
   transitionIn?: Transition | null;
   audio?: Partial<AudioSettings>;
+  /** Garde l'extrait source et adapte la durée. Refusé si le clip suivant gêne : le décaler dans le même `batch`. */
   speed?: number;
   text?: string;
   textStyle?: Partial<TextClip["style"]>;
@@ -41,12 +42,13 @@ export type Command =
   | { type: "captions.replace"; trackId: string; cues: CaptionCue[]; language: string }
   | { type: "captions.editText"; clipId: string; text: string }
   | { type: "captions.style"; trackId: string; patch: Partial<CaptionStyle> }
-  /** Plusieurs commandes en une seule étape d'annulation : tout passe ou rien. */
+  /** Plusieurs commandes en une seule étape d'annulation : tout passe ou rien. Seul le résultat final est validé. */
   | { type: "batch"; label: string; commands: Command[] };
 
 export interface EditorStore {
   getProject(): Project;
   /**
+   * Met à jour `updatedAt`.
    * Lève AppError("INVALID_COMMAND") sans rien modifier si le résultat est invalide.
    * Deux appels successifs avec la même mergeKey forment une seule étape d'annulation (glissement d'un curseur).
    */

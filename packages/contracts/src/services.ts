@@ -49,7 +49,7 @@ export type ExportSettings = {
 export interface Exporter {
   /** Réglages réellement encodables sur CET appareil, du meilleur au plus compatible. */
   supported(project: Project): Promise<ExportSettings[]>;
-  /** Écrit au fil de l'eau : le fichier complet ne tient jamais en mémoire. */
+  /** Écrit au fil de l'eau : le fichier complet ne tient jamais en mémoire. Ferme `output` en cas de succès, l'interrompt (`abort`) sinon. */
   export(project: Project, settings: ExportSettings, output: WritableStream<{ position: number; data: Uint8Array }>, task: LongTask): Promise<void>;
 }
 

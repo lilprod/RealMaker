@@ -1,4 +1,10 @@
-import type { AudioClip, CaptionCue, MediaClip, TextClip } from "@realmaker/contracts";
+import {
+  type AudioClip,
+  type CaptionCue,
+  type MediaClip,
+  SOURCE_TOLERANCE_US,
+  type TextClip,
+} from "@realmaker/contracts";
 import { audioClip, audioTrack, captionTrack, cue, mediaClip, textClip, visualTrack } from "@realmaker/fixtures";
 import * as fc from "fast-check";
 import { describe, expect, test } from "vitest";
@@ -31,7 +37,7 @@ describe("diviser", () => {
           const sourceUs = project.media.find((m) => m.id === "mire")?.durationUs ?? 0;
           // La plus longue durée que le contrat accepte.
           let durationUs = Math.floor((sourceUs - sourceInUs) / speed) + 5;
-          while (sourceInUs + durationUs * speed > sourceUs + 1) durationUs--;
+          while (sourceInUs + durationUs * speed > sourceUs + SOURCE_TOLERANCE_US) durationUs--;
           const original = mediaClip({ id: "a", startUs: 7, durationUs, speed, sourceInUs });
           const store = createEditorStore({ ...project, tracks: [visualTrack("t", [original])] });
           cuts.forEach((ratio, i) => {
@@ -260,8 +266,7 @@ describe("arrondis, sur un clip qui consomme toute sa source", () => {
   const speeds = fc.integer({ min: 25, max: 400 }).map((n) => n / 100);
   const fullClip = (speed: number) => {
     const sourceUs = projectWith().media.find((m) => m.id === "mire")?.durationUs ?? 0;
-    // Arrondi inférieur : au-delà de ×2, l'arrondi au plus proche dépasse la tolérance du contrat.
-    return mediaClip({ id: "a", startUs: 50 * S, durationUs: Math.floor(sourceUs / speed), speed });
+    return mediaClip({ id: "a", startUs: 50 * S, durationUs: Math.round(sourceUs / speed), speed });
   };
 
   test("changer de vitesse, plusieurs fois, n'est jamais refusé", async () => {

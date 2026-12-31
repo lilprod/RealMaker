@@ -1,5 +1,13 @@
 /** Opérations sur un seul clip : elles tiennent à jour source, fondus, transition et mots. */
-import type { AudioClip, AudioSettings, CaptionCue, Clip, MediaAsset, MediaClip } from "@realmaker/contracts";
+import {
+  type AudioClip,
+  type AudioSettings,
+  type CaptionCue,
+  type Clip,
+  type MediaAsset,
+  type MediaClip,
+  SOURCE_TOLERANCE_US,
+} from "@realmaker/contracts";
 
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
@@ -10,7 +18,9 @@ const isTimed = (asset: MediaAsset | undefined) => asset?.kind !== "image";
 
 /** Même calcul et même tolérance que la validation du contrat. */
 function fitsSource(asset: MediaAsset | undefined, sourceInUs: number, durationUs: number, speed: number): boolean {
-  return typeof asset?.durationUs !== "number" || sourceInUs + durationUs * speed <= asset.durationUs + 1;
+  return (
+    typeof asset?.durationUs !== "number" || sourceInUs + durationUs * speed <= asset.durationUs + SOURCE_TOLERANCE_US
+  );
 }
 
 /** Un glissement enchaîne des centaines de rognages, dont les arrondis s'ajoutent : marge imperceptible. */
