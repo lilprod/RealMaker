@@ -18,7 +18,7 @@ import { createThumbnails } from "../thumbnails.ts";
 import { findClip, frameUs, projectDurationUs, reframeCommand } from "../timeline/ops.ts";
 import { Timeline } from "../timeline/Timeline.tsx";
 import { ActionBar, type Actions } from "./ActionBar.tsx";
-import { cutEdit, type Edit, moveEdit, removeEdit, splitEdit } from "./actions.ts";
+import { cutEdit, type Edit, extendEdit, moveEdit, removeEdit, splitEdit } from "./actions.ts";
 import { createAutosave, type SaveStatus } from "./autosave.ts";
 import { type Importing, ImportProgress, MediaList } from "./MediaList.tsx";
 import { ACCEPTED, type ImportItem, placeCommands, readItems } from "./media.ts";
@@ -28,8 +28,8 @@ import { RenameDialog } from "./RenameDialog.tsx";
 import { useShortcuts } from "./shortcuts.ts";
 import { Transport } from "./Transport.tsx";
 
-/** Téléphone, debout ou couché. */
-export const COMPACT_QUERY = "(max-width: 47.99rem), (max-height: 32rem) and (pointer: coarse)";
+/** Téléphone, debout ou couché, ou fenêtre trop petite pour les trois colonnes. */
+export const COMPACT_QUERY = "(max-width: 47.99rem), (max-height: 32rem)";
 
 type Notice = { id: number; message: string; error: boolean; undo?: boolean };
 
@@ -48,6 +48,8 @@ export function Editor({ store, services, theme, onExit }: EditorProps) {
     store.getProject,
   );
   const [selectedId, setSelected] = useState<string | null>(null);
+  // Le zoom survit au démontage de la timeline, sous la feuille des médias.
+  const [zoom, setZoom] = useState<number | null>(null);
   const [sheetOpen, setSheet] = useState(false);
   const [renaming, setRenaming] = useState(false);
   const [dropping, setDropping] = useState(false);
@@ -159,12 +161,13 @@ export function Editor({ store, services, theme, onExit }: EditorProps) {
     const controller = new AbortController();
     importAbort.current = controller;
     setImporting({ done: 0, total: items.length });
-    const { assets, failure, cancelled } = await readItems(services, items, controller.signal, (done) =>
-      setImporting({ done, total: items.length }),
-    );
+    const { assets, failure, cancelled } = await readItems(services, items, controller.signal, (done) => {
+      if (!controller.signal.aborted) setImporting({ done, total: items.length });
+    });
+    // Annulé : un autre import a pu commencer entre-temps, on ne touche plus à rien.
+    if (cancelled) return;
     importAbort.current = null;
     setImporting(null);
-    if (cancelled) return;
     if (assets.length) {
       const current = store.getProject();
       run({
@@ -185,6 +188,7 @@ export function Editor({ store, services, theme, onExit }: EditorProps) {
   };
   const cancelImport = () => {
     importAbort.current?.abort();
+    importAbort.current = null;
     setImporting(null);
   };
   const addToTimeline = (asset: MediaAsset) => {
@@ -216,6 +220,9 @@ export function Editor({ store, services, theme, onExit }: EditorProps) {
     media: () => setSheet(true),
     split,
     cut: (edge) => apply(cutEdit(store.getProject(), selectedId, playback.time(), edge)),
+    extend: (edge) => {
+      if (selectedId) apply(extendEdit(store.getProject(), selectedId, edge));
+    },
     move: (direction) => {
       if (selectedId) apply(moveEdit(store.getProject(), selectedId, direction));
     },
@@ -347,6 +354,8 @@ export function Editor({ store, services, theme, onExit }: EditorProps) {
       playback={playback}
       thumbnails={thumbnails}
       compact={compact}
+      pps={zoom ?? (compact ? 60 : 80)}
+      onZoom={setZoom}
       selectedId={selected}
       onSelect={setSelected}
       onError={report}

@@ -221,6 +221,20 @@ describe("éditeur", () => {
     expect(video()).toEqual(initial);
   });
 
+  it.each([
+    [390, 844],
+    [844, 390],
+    [375, 667],
+  ])("à %i × %i, l'aperçu garde de la place et rien ne déborde", async (width, height) => {
+    await page.viewport(width, height);
+    await withClip();
+    const frame = () => (document.querySelector(".rm-ed-frame") as Element).getBoundingClientRect();
+    await expect.poll(() => frame().height).toBeGreaterThan(150);
+    const bottom = (selector: string) => (document.querySelector(selector) as Element).getBoundingClientRect().bottom;
+    expect(bottom(".rm-ed-actions")).toBeLessThanOrEqual(height);
+    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
+  });
+
   it("hors ligne : le dire sans rien bloquer", async () => {
     await withClip();
     await offline(true);

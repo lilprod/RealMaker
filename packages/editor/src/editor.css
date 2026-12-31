@@ -90,14 +90,9 @@
   justify-content: center;
   aspect-ratio: 16 / 10;
   margin-bottom: var(--rm-space-2);
-  background: var(--rm-color-preview);
-}
-.rm-ed-cover > span {
-  height: 100%;
-  max-width: 100%;
+  background-color: var(--rm-color-preview);
   background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
+  background-size: cover;
 }
 /* Fond noir dans les deux thèmes : le pictogramme reste clair. */
 .rm-ed-cover svg {
@@ -335,6 +330,10 @@
   background: var(--rm-color-surface);
   cursor: pointer;
 }
+/* Sur une tablette, glisser sur la règle déplace la lecture au lieu de faire défiler. */
+.rm-ed-wide .rm-ed-ruler {
+  touch-action: none;
+}
 .rm-ed-ruler:focus-visible {
   outline-offset: calc(-1 * var(--rm-stroke-strong));
 }
@@ -536,7 +535,7 @@
   color: var(--rm-color-text-muted);
   font-size: var(--rm-font-12);
 }
-.rm-ed-compact .rm-mobile > .rm-progress {
+.rm-ed-compact .rm-ed-main > .rm-progress {
   padding: 0 var(--rm-space-4);
 }
 .rm-ed-presets {
@@ -611,4 +610,38 @@
 }
 .rm-ed-compact .rm-ed-toasts {
   --rm-toast-offset: 5rem;
+}
+
+/* Téléphone couché : l'aperçu à gauche, la timeline à droite, sinon l'image disparaîtrait. */
+@media (orientation: landscape) and (max-height: 32rem) {
+  .rm-ed-compact .rm-ed-main {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+  .rm-ed-compact .rm-ed-main > .rm-ed-offline,
+  .rm-ed-compact .rm-ed-main > .rm-progress {
+    grid-column: 1 / -1;
+  }
+  .rm-ed-compact .rm-ed-preview {
+    grid-area: 3 / 1;
+  }
+  .rm-ed-compact .rm-ed-transport {
+    grid-area: 4 / 1;
+    gap: 0;
+    align-self: center;
+  }
+  .rm-ed-compact .rm-ed-timeline {
+    grid-area: 3 / 2;
+    height: auto;
+  }
+  .rm-ed-compact .rm-ed-actions {
+    grid-area: 4 / 2;
+  }
+  .rm-ed-compact .rm-sheet {
+    grid-area: 3 / 2 / span 2;
+  }
+  .rm-ed-compact .rm-ed-time {
+    width: auto;
+  }
 }

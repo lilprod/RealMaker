@@ -3,7 +3,7 @@ import { CANVAS_PRESETS, type Command, type Project } from "@realmaker/contracts
 import { createEditorStore } from "@realmaker/core";
 import { emptyProject, mediaClip, sampleProject, syntheticAssets, visualTrack } from "@realmaker/fixtures";
 import { describe, expect, it } from "vitest";
-import { cutEdit, removeEdit, splitEdit } from "../src/editor/actions.ts";
+import { cutEdit, extendEdit, removeEdit, splitEdit } from "../src/editor/actions.ts";
 import { placeCommands } from "../src/editor/media.ts";
 import { presets } from "../src/export/presets.ts";
 import { dictionaries, formatTime, translator } from "../src/i18n/index.tsx";
@@ -136,6 +136,20 @@ describe("actions", () => {
     expect(splitEdit(project(), null, S)).toBeUndefined();
     expect(splitEdit(project(), null, 2 * S)?.command).toMatchObject({ type: "clip.split", clipId: "b" });
     expect(cutEdit(project(), null, 2 * S, "start")?.seekUs).toBe(S);
+  });
+  it("rallonger s'arrête à la source", () => {
+    const edit = extendEdit(project(), "a", "start");
+    expect(edit && applied([edit.command])?.[0]).toEqual(["a", 0, 2 * S]);
+    const exhausted = extendEdit(project(), "a", "start")?.command;
+    const store = createEditorStore(project());
+    if (exhausted) store.dispatch(exhausted);
+    expect(extendEdit(store.getProject(), "a", "start")).toBeUndefined();
+  });
+  it("d'une piste visuelle à l'autre, le clip s'intercale sans trou ajouté", () => {
+    const two = { ...project(), tracks: [...project().tracks, visualTrack("dessus")] };
+    const store = createEditorStore(two);
+    store.dispatch({ type: "batch", label: "move", commands: moveCommands(two, "b", "dessus", S) });
+    expect(store.getProject().tracks.map((track) => track.clips.map((c) => c.id))).toEqual([["a", "c"], ["b"]]);
   });
   it("supprimer resserre la piste principale seulement", () => {
     expect(removeEdit(project(), "b")?.command).toMatchObject({ ripple: true });

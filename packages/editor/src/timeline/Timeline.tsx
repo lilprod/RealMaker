@@ -123,20 +123,22 @@ export type TimelineProps = {
   playback: Playback;
   thumbnails: Thumbnails;
   compact: boolean;
+  /** Pixels par seconde. */
+  pps: number;
+  onZoom: (pps: number) => void;
   selectedId: string | null;
   onSelect: (clipId: string | null) => void;
   onError: (error: unknown) => void;
 };
 
 export const Timeline = memo(function Timeline(props: TimelineProps) {
-  const { project, store, playback, thumbnails, compact, selectedId, onSelect } = props;
+  const { project, store, playback, thumbnails, compact, pps, onZoom, selectedId, onSelect } = props;
   const { t } = useI18n();
   const scroller = useRef<HTMLDivElement>(null);
   const playhead = useRef<HTMLDivElement>(null);
   const ruler = useRef<HTMLDivElement>(null);
   const guide = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
-  const [pps, setPps] = useState(compact ? 60 : 80);
   const [view, setView] = useState<View>({ from: -CHUNK_PX, to: 4 * CHUNK_PX });
   const [pinnedId, setPinned] = useState<string | null>(null);
   const expectedScroll = useRef(0);
@@ -155,9 +157,9 @@ export const Timeline = memo(function Timeline(props: TimelineProps) {
         const offset = clientX - element.getBoundingClientRect().left;
         anchor.current = { timeUs: ((element.scrollLeft + offset - padLeft) * SECOND_US) / pps, offset };
       }
-      setPps(Math.min(MAX_PPS, Math.max(MIN_PPS, next)));
+      onZoom(Math.min(MAX_PPS, Math.max(MIN_PPS, next)));
     },
-    [compact, padLeft, pps],
+    [compact, padLeft, pps, onZoom],
   );
 
   const { active, suppressClick } = useClipGestures({

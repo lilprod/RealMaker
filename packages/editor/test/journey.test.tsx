@@ -50,6 +50,17 @@ describe("au clavier, sur ordinateur", () => {
       [3 * S, 2 * S],
     ]);
 
+    // Rallonger sans glisser : le menu « Plus », au clavier. La partie coupée revient.
+    await tabTo(() => byName("Plus"));
+    await userEvent.keyboard("{Enter}");
+    await expect.poll(() => document.activeElement?.textContent).toBe("Rallonger le début");
+    await userEvent.keyboard("{Enter}");
+    expect(video(app.project())).toEqual([
+      [0, 4 * S],
+      [4 * S, 2 * S],
+    ]);
+    await userEvent.keyboard("{Control>}z{/Control}");
+
     await userEvent.keyboard("{Delete}");
     expect(video(app.project())).toEqual([[0, 2 * S]]);
     await userEvent.keyboard("{Control>}z{/Control}");

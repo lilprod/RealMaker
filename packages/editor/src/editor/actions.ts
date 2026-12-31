@@ -6,6 +6,7 @@ import {
   mainTrack,
   newId,
   roundToFrame,
+  SECOND_US,
   startTrim,
   swapCommands,
   trimCommands,
@@ -52,6 +53,15 @@ export function cutEdit(
   const { commands, edgeUs } = trimCommands(project, trim, atUs, true);
   if (!commands.length) return undefined;
   return { command: { type: "batch", label: "cut", commands }, select: trim.clipId, seekUs: edgeUs };
+}
+
+/** Rallonge d'une seconde au plus : avec « couper », toute durée s'obtient sans glisser (WCAG 2.5.7). */
+export function extendEdit(project: Project, clipId: string, edge: "start" | "end"): Edit | undefined {
+  const trim = startTrim(project, clipId, edge);
+  if (!trim) return undefined;
+  const origin = edge === "start" ? trim.startUs : trim.startUs + trim.durationUs;
+  const { commands } = trimCommands(project, trim, origin + (edge === "start" ? -SECOND_US : SECOND_US), true);
+  return commands.length ? { command: { type: "batch", label: "extend", commands } } : undefined;
 }
 
 export function moveEdit(project: Project, clipId: string, direction: -1 | 1): Edit | undefined {

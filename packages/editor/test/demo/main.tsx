@@ -4,6 +4,7 @@
  */
 import { createEditorStore } from "@realmaker/core";
 import { sampleProject } from "@realmaker/fixtures";
+import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RealMakerApp } from "../../src/index.ts";
 import { createDemoServices, type DemoOptions } from "./services.ts";
@@ -24,9 +25,12 @@ const services = createDemoServices({
 const root = document.getElementById("root");
 if (root)
   createRoot(root).render(
-    <RealMakerApp
-      services={services}
-      createStore={createEditorStore}
-      {...(lang === "fr" || lang === "en" ? { language: lang } : {})}
-    />,
+    // Comme en développement d'application : chaque effet est monté deux fois, ses oublis se voient.
+    <StrictMode>
+      <RealMakerApp
+        services={services}
+        createStore={createEditorStore}
+        {...(lang === "fr" || lang === "en" ? { language: lang } : {})}
+      />
+    </StrictMode>,
   );

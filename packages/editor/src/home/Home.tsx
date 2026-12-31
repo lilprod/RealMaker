@@ -17,25 +17,21 @@ type HomeProps = {
   onOpen: (id: string) => Promise<void>;
 };
 
-type Cover = { url: string | undefined; ratio: number };
-
 /** Première image du projet. Un projet illisible garde une vignette neutre : l'ouvrir dira pourquoi. */
-function useCover(services: Services, thumbnails: Thumbnails, id: string): Cover {
-  const [cover, setCover] = useState<Cover>({ url: undefined, ratio: 1 });
+function useCover(services: Services, thumbnails: Thumbnails, id: string): string | undefined {
+  const [url, setUrl] = useState<string>();
   useEffect(() => {
     let alive = true;
     const load = async () => {
       const project = await services.platform.projects.load(id);
-      const ratio = project.canvas.width / project.canvas.height;
-      if (alive) setCover({ url: undefined, ratio });
       for (const track of project.tracks) {
         if (track.kind !== "visual") continue;
         for (const clip of track.clips) {
           if (clip.type !== "media") continue;
           const asset = project.media.find((m) => m.id === clip.mediaId);
           if (!asset) continue;
-          const { url } = await thumbnails.load(asset, clip.sourceInUs);
-          if (alive) setCover({ url, ratio });
+          const thumbnail = await thumbnails.load(asset, clip.sourceInUs);
+          if (alive) setUrl(thumbnail.url);
           return;
         }
       }
@@ -45,7 +41,7 @@ function useCover(services: Services, thumbnails: Thumbnails, id: string): Cover
       alive = false;
     };
   }, [services, thumbnails, id]);
-  return cover;
+  return url;
 }
 
 type CardProps = {
@@ -63,12 +59,8 @@ function ProjectCard({ services, thumbnails, project, busy, onOpen }: CardProps)
   return (
     <li>
       <button type="button" className="rm-ed-card" aria-busy={busy || undefined} onClick={onOpen}>
-        <span className="rm-ed-cover">
-          {cover.url ? (
-            <span style={{ aspectRatio: cover.ratio, backgroundImage: `url(${cover.url})` }} />
-          ) : (
-            <Icon name="film" />
-          )}
+        <span className="rm-ed-cover" style={cover ? { backgroundImage: `url(${cover})` } : undefined}>
+          {cover ? null : <Icon name="film" />}
         </span>
         <span className="rm-visually-hidden">{t("home.open", { name: project.name })}. </span>
         <span className="rm-ed-card-name" aria-hidden="true">

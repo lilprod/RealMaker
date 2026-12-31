@@ -1,16 +1,17 @@
 import type { Project } from "@realmaker/contracts";
-import { Button, Tooltip } from "@realmaker/ui";
+import { Button, Menu, Tooltip } from "@realmaker/ui";
 import { useSyncExternalStore } from "react";
 import { type Key, useI18n } from "../i18n/index.tsx";
 import { Icon, type IconName } from "../icons.tsx";
 import { findClip, roundToFrame } from "../timeline/ops.ts";
-import { targetClip } from "./actions.ts";
+import { extendEdit, targetClip } from "./actions.ts";
 import type { Playback } from "./playback.ts";
 
 export type Actions = {
   media: () => void;
   split: () => void;
   cut: (edge: "start" | "end") => void;
+  extend: (edge: "start" | "end") => void;
   move: (direction: -1 | 1) => void;
   remove: () => void;
 };
@@ -40,6 +41,22 @@ export function ActionBar({ project, playback, selectedId, compact, actions }: A
   );
   const found = selectedId ? findClip(project, selectedId) : undefined;
   const editable = found && !found.track.locked;
+  const canMoveLeft = editable && found.index > 0;
+  const canMoveRight = editable && found.index < found.track.clips.length - 1;
+
+  const move = (key: Key, icon: IconName, direction: -1 | 1, disabled: boolean) => ({
+    id: key,
+    label: t(key),
+    icon: <Icon name={icon} />,
+    disabled,
+    onSelect: () => actions.move(direction),
+  });
+  const extend = (key: Key, edge: "start" | "end") => ({
+    id: key,
+    label: t(key),
+    disabled: !selectedId || !extendEdit(project, selectedId, edge),
+    onSelect: () => actions.extend(edge),
+  });
 
   const button = (key: Key, icon: IconName, onClick: () => void, disabled: boolean, hint?: Key, shortcut?: Key) => {
     const element = (
@@ -64,14 +81,30 @@ export function ActionBar({ project, playback, selectedId, compact, actions }: A
       {button("actions.trimEnd", "trimEnd", () => actions.cut("end"), !canCut, "actions.trimEndHint")}
       {editable || !compact ? (
         <>
-          {button("actions.moveLeft", "left", () => actions.move(-1), !editable || found.index === 0)}
-          {button(
-            "actions.moveRight",
-            "right",
-            () => actions.move(1),
-            !editable || found.index === found.track.clips.length - 1,
+          {compact ? null : (
+            <>
+              {button("actions.moveLeft", "left", () => actions.move(-1), !canMoveLeft)}
+              {button("actions.moveRight", "right", () => actions.move(1), !canMoveRight)}
+            </>
           )}
           {button("actions.delete", "trash", actions.remove, !editable)}
+          {/* Sur téléphone, le déplacement rejoint ce menu : six boutons ne tiendraient pas sous le pouce. */}
+          <Menu
+            label={t("actions.more")}
+            icon={<Icon name="plus" />}
+            variant="ghost"
+            disabled={!editable}
+            items={[
+              ...(compact
+                ? [
+                    move("actions.moveLeft", "left", -1, !canMoveLeft),
+                    move("actions.moveRight", "right", 1, !canMoveRight),
+                  ]
+                : []),
+              extend("actions.extendStart", "start"),
+              extend("actions.extendEnd", "end"),
+            ]}
+          />
         </>
       ) : null}
     </div>
