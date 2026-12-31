@@ -193,3 +193,18 @@ describe("saisie", () => {
     expect(onCommit.mock.calls).toEqual([[50]]);
   });
 });
+
+describe("remplissage d'un réglage signé", () => {
+  it.each([
+    [0, 0, 0],
+    [50, 200, 1],
+    [-100, 200, -1],
+  ])("valeur %i : part du centre", (initial, middle, side) => {
+    setup({ initial, min: -100, max: 100 });
+    const area = $(".rm-slider-track-area").getBoundingClientRect();
+    const fill = $(".rm-slider-fill").getBoundingClientRect();
+    if (side === 0) return expect(fill.width).toBeCloseTo(0, 0);
+    expect((side > 0 ? fill.left : fill.right) - area.left).toBeCloseTo(middle, 0);
+    expect(fill.width).toBeGreaterThan(50);
+  });
+});

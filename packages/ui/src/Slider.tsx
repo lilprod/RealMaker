@@ -198,8 +198,15 @@ export function Slider({
   };
 
   const ratio = Math.min(1, Math.max(0, (shown - min) / (max - min)));
+  // Réglage signé : le remplissage part de zéro, pas du bord gauche.
+  const signed = min < 0 && max > 0;
+  const origin = signed ? -min / (max - min) : 0;
+  const variables = { "--rm-ratio": ratio, "--rm-from": Math.min(ratio, origin), "--rm-to": Math.max(ratio, origin) };
   return (
-    <div className={cx("rm-slider", disabled && "rm-slider-disabled")} style={{ "--rm-ratio": ratio } as object}>
+    <div
+      className={cx("rm-slider", signed && "rm-slider-signed", disabled && "rm-slider-disabled")}
+      style={variables as object}
+    >
       <label className="rm-slider-label" htmlFor={id}>
         {label}
       </label>

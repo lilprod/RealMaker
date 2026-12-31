@@ -13,18 +13,26 @@ Trois principes :
 | Élément | Règle |
 |---|---|
 | Thème | Sombre par défaut dans l'éditeur, clair disponible, suit le système ailleurs |
-| Fonds | `#0B0B0D`, `#141416`, `#1C1C1F` : trois niveaux, sans dégradé |
-| Texte | `#F5F5F7` principal, `#A1A1A6` secondaire |
-| Accent | `#E3B677`, un or doux, réservé à la sélection, à la tête de lecture et à l'action principale |
-| Texte sur l'accent | `#0B0B0D` |
-| Alerte | `#FF6961`, toujours accompagné d'un texte ou d'une icône |
+| Fonds, texte, accent, alerte | Valeurs des deux thèmes ci-dessous ; trois niveaux de fond, sans dégradé |
+| Usage de l'accent | Un or doux, réservé à la sélection, à la tête de lecture et à l'action principale |
+| Usage de l'alerte | Toujours accompagnée d'un texte ou d'une icône |
 | Police | `system-ui`, avec Inter en repli |
 | Tailles | 12, 13, 15, 17, 22, 28, 40 px ; graisses 400, 500, 600 |
 | Espacement | Multiples de 4 ; marges de 16 (mobile) et 24 (ordinateur) |
 | Rayons | 6 clips, 10 contrôles, 16 panneaux |
-| Flou d'arrière-plan | Panneaux flottants seulement, jamais au-dessus de la vidéo en lecture |
+| Flou d'arrière-plan | Panneaux flottants et souris seulement ; fond opaque au toucher, jamais au-dessus de la vidéo en lecture |
 | Icônes | Lucide, trait 1,5 px |
 | Mouvement | 120 ms (retour), 240 ms (panneaux) ; suit `prefers-reduced-motion` |
+
+Les valeurs font foi dans `packages/ui/src/tokens.css` :
+
+| Couleur | Sombre | Clair |
+|---|---|---|
+| Fonds | `#0B0B0D`, `#141416`, `#1C1C1F` | `#ECECEF`, `#F7F7F8`, `#FFFFFF` |
+| Texte principal, secondaire | `#F5F5F7`, `#A1A1A6` | `#1D1D1F`, `#55555B` |
+| Accent, texte sur l'accent | `#E3B677`, `#0B0B0D` | `#855A1E`, `#FFFFFF` |
+| Alerte | `#FF6961` | `#B3261E` |
+| Contour de contrôle, filet, clip | `#737378`, `#2C2C30`, `#27272B` | `#77777E`, `#D8D8DD`, `#DCDCE1` |
 
 **À ne pas utiliser :** la police SF Pro hors des appareils Apple, les SF Symbols, les noms et visuels d'Apple. Leurs licences l'interdisent ou les limitent à ses plateformes. `system-ui` affiche déjà la police native sur chaque système.
 

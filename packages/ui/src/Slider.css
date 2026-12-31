@@ -58,6 +58,10 @@
   width: calc(var(--rm-thumb-size) / 2 + var(--rm-ratio) * (100% - var(--rm-thumb-size)));
   background: var(--rm-color-text);
 }
+.rm-slider-signed .rm-slider-fill {
+  margin-inline-start: calc(var(--rm-thumb-size) / 2 + var(--rm-from) * (100% - var(--rm-thumb-size)));
+  width: calc((var(--rm-to) - var(--rm-from)) * (100% - var(--rm-thumb-size)));
+}
 .rm-slider-thumb {
   position: absolute;
   top: calc(50% - var(--rm-thumb-size) / 2);
