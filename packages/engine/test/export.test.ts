@@ -178,6 +178,17 @@ describe("arrêts et erreurs", () => {
     await expect.poll(tracked.now, { timeout: 1000 }).toEqual(nothingOpen);
   });
 
+  test("vingt clips : sons et décodeurs sont fermés au fur et à mesure, pas à la fin", async () => {
+    tracked = trackCodecs();
+    const clips = Array.from({ length: 20 }, (_, i) =>
+      mediaClip({ id: `c${i}`, startUs: i * 200_000, durationUs: 200_000, sourceInUs: (i % 5) * S }),
+    );
+    await inPage.export(projectOf(clips), WEBM, memoryOutput().stream, {});
+    expect(tracked.peak.sounds).toBeLessThanOrEqual(4);
+    // Deux encodeurs, plus les décodeurs du clip présent et de ceux préparés une seconde à l'avance.
+    expect(tracked.peak.codecs).toBeLessThanOrEqual(12);
+  });
+
   test("annulé dans le worker, et annulé avant de commencer", async () => {
     const controller = new AbortController();
     const output = memoryOutput();

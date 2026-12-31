@@ -95,6 +95,11 @@ async function mixInto(block: Float32Array, start: number, channels: number, voi
     voice.rest = voice.rest.subarray(count);
     position += count / channels;
   }
+  // Clip terminé : libérer son décodeur tout de suite, sinon un long montage en garde un ouvert par clip.
+  if (end === voice.end) {
+    voice.rest = new Float32Array(0);
+    await voice.iterator.return?.();
+  }
 }
 
 /** Avance du son déjà confié au navigateur : absorbe les ralentissements du fil principal. */
