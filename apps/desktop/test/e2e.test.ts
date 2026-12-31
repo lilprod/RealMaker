@@ -172,7 +172,8 @@ describe("application d'ordinateur", () => {
     await chooseFormat("1:1", "4:5, portrait");
     await page.waitForTimeout(1000);
     const exited = new Promise((resolve) => app.process().once("exit", resolve));
-    app.process().kill("SIGKILL");
+    // Sous Windows, Playwright passe par un interpréteur de commandes : `app.process()` n'est pas l'application.
+    process.kill(await app.evaluate(() => process.pid), "SIGKILL");
     await exited;
     await launch();
     await openProject();
