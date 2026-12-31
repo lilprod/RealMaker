@@ -192,6 +192,15 @@ async function start(): Promise<void> {
   await open();
 }
 
-// Une seule instance : deux écrivains sur les mêmes fichiers se gêneraient.
-if (app.requestSingleInstanceLock()) void app.whenReady().then(start);
-else app.quit();
+/**
+ * Une seule instance : deux écrivains sur les mêmes fichiers se gêneraient. Windows met un instant à libérer le verrou
+ * d'une application qui vient de planter : réessayer un peu, sinon la relance se fermerait sans rien dire.
+ */
+async function lockInstance(): Promise<boolean> {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    if (attempt > 0) await new Promise((done) => setTimeout(done, 400));
+    if (app.requestSingleInstanceLock()) return true;
+  }
+  return false;
+}
+void lockInstance().then((locked) => (locked ? app.whenReady().then(start) : app.quit()));
