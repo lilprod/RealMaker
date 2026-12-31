@@ -14,3 +14,4 @@
 | 10 | Changer la vitesse garde l'extrait source et adapte la durée | C'est ce qu'attend l'utilisateur ; l'interface décale la suite dans le même `batch` |
 | 11 | Historique limité à 1 000 étapes | Mémoire bornée, sans gêne en pratique |
 | 12 | Tolérance de fin de source constante, 3 µs | Avec 1 µs, un clip entier accéléré était refusé ; avec une tolérance liée à la vitesse, le ralentir échouait |
+| 13 | Style des maquettes validé, thème clair à accent brun doré compris | Accord de l'utilisateur sur les maquettes de la phase 1 |
