@@ -1,0 +1,24 @@
+{
+  "name": "@realmaker/fixtures",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "media": "node media-generator/generate.mjs"
+  },
+  "dependencies": {
+    "@realmaker/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "mediabunny": "^1.66.8",
+    "playwright-core": "1.63.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

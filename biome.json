@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!**/*.md", "!pnpm-lock.yaml"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 120 },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "suspicious": {
+        "noConsole": "error",
+        "noFocusedTests": "error",
+        "noSkippedTests": "error",
+        "noExplicitAny": "error"
+      },
+      "style": { "noNonNullAssertion": "error", "useImportType": "error" }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["packages/contracts/**"],
+      "formatter": { "enabled": false },
+      "assist": { "enabled": false },
+      "linter": { "rules": { "suspicious": { "useIterableCallbackReturn": "off" } } }
+    },
+    {
+      "includes": ["**/test/**", "**/*.test.*", "**/*.mjs", "tests/**"],
+      "linter": { "rules": { "suspicious": { "noConsole": "off" }, "style": { "noNonNullAssertion": "off" } } }
+    }
+  ]
+}

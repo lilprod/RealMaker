@@ -2,10 +2,21 @@
   "name": "realmaker",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "packageManager": "pnpm@10.28.0",
   "scripts": {
     "typecheck": "pnpm -r typecheck",
-    "test": "pnpm -r test"
+    "test": "pnpm -r test && node --test .github/scripts/*.test.mjs && node .github/scripts/untested-modules.mjs",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "check:imports": "node .github/scripts/check-imports.mjs",
+    "check:licenses": "node .github/scripts/check-licenses.mjs",
+    "check": "pnpm lint && pnpm check:imports && pnpm check:licenses && pnpm typecheck && pnpm test",
+    "fixtures:media": "pnpm --filter @realmaker/fixtures media"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12"
   }
 }
