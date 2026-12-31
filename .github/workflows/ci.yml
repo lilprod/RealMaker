@@ -24,6 +24,6 @@ jobs:
       - run: pnpm check:imports
       - run: pnpm check:licenses
       - run: pnpm typecheck
-      - run: pnpm test
       - run: pnpm --filter @realmaker/fixtures exec playwright-core install --with-deps --only-shell chromium
       - run: pnpm fixtures:media
+      - run: pnpm test

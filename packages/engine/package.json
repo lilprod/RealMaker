@@ -11,11 +11,15 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@realmaker/contracts": "workspace:*"
+    "@realmaker/contracts": "workspace:*",
+    "mediabunny": "^1.66.8"
   },
   "devDependencies": {
     "@realmaker/fixtures": "workspace:*",
+    "@vitest/browser-playwright": "^5.1.2",
+    "playwright": "1.63.0",
     "typescript": "^7.1.2",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }
 }
