@@ -8,7 +8,8 @@
   },
   "scripts": {
     "typecheck": "tsc -p .",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run",
+    "mesure": "node test/bench/run.mjs"
   },
   "dependencies": {
     "@realmaker/contracts": "workspace:*",
