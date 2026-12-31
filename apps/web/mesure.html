@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <title>Mesure RealMaker</title>
+    <link rel="stylesheet" href="./src/mesure/mesure.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Mesure de votre téléphone</h1>
+      <p>
+        Cette page vérifie si votre téléphone peut fabriquer des vidéos. Rien n'est envoyé sur Internet : tout reste
+        dans votre téléphone.
+      </p>
+      <ol>
+        <li>Branchez le téléphone, et coupez le mode « économie d'énergie ».</li>
+        <li>Touchez « Choisir une vidéo » et prenez une vidéo filmée avec ce téléphone, de 10 à 60 secondes.</li>
+        <li>Touchez « Lancer la mesure » et laissez l'écran allumé sur cette page jusqu'à la fin (quelques minutes).</li>
+        <li>Touchez « Copier le résultat » et collez-le dans votre message.</li>
+      </ol>
+      <p id="previous" class="warning" hidden></p>
+      <label class="button" for="video">Choisir une vidéo</label>
+      <input id="video" type="file" accept="video/*" />
+      <p id="chosen" aria-live="polite">Aucune vidéo choisie.</p>
+      <button id="start" type="button" class="button primary" disabled>Lancer la mesure</button>
+      <p id="status" role="status"></p>
+      <progress id="progress" max="1" value="0" hidden></progress>
+      <section id="result" hidden>
+        <h2>Résultat</h2>
+        <button id="copy" type="button" class="button primary">Copier le résultat</button>
+        <p id="copied" role="status"></p>
+        <textarea id="report" readonly rows="24" aria-label="Résultat de la mesure"></textarea>
+      </section>
+    </main>
+    <script type="module" src="./src/mesure/main.ts"></script>
+  </body>
+</html>

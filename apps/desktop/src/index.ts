@@ -1,2 +1,2 @@
-// Squelette : application desktop, assemble les modules et fournit PlatformAdapter. À remplir en phase 1 ou 2.
-export {};
+export type { DesktopBridge, PreloadApi } from "./ipc.ts";
+export { createDesktopPlatform } from "./renderer/platform.ts";

@@ -1,0 +1,27 @@
+# Paquets Windows non signés. La signature et les mises à jour viendront en phase 5.
+appId: app.realmaker.desktop
+productName: RealMaker
+executableName: RealMaker
+directories:
+  output: dist/package
+files:
+  - dist/main/**
+  - dist/preload/**
+  - dist/renderer/**
+  - package.json
+  # Tout est déjà inclus dans les fichiers construits.
+  - "!node_modules/**"
+npmRebuild: false
+# Jamais d'envoi ni de publication automatique.
+publish: null
+win:
+  target:
+    - nsis
+    - portable
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  artifactName: RealMaker-Installation-${version}.${ext}
+portable:
+  artifactName: RealMaker-Portable-${version}.${ext}

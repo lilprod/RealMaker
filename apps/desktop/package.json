@@ -2,13 +2,21 @@
   "name": "@realmaker/desktop",
   "version": "0.1.0",
   "private": true,
+  "description": "Montage de vidéo, application pour ordinateur",
+  "author": "RealMaker",
+  "productName": "RealMaker",
   "type": "module",
+  "main": "dist/main/main.js",
   "exports": {
     ".": "./src/index.ts"
   },
   "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/build.mjs && electron .",
+    "package:win": "node scripts/build.mjs && electron-builder --win --publish never",
     "typecheck": "tsc -p .",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --project unitaire",
+    "test:e2e": "vitest run --project bout-en-bout"
   },
   "dependencies": {
     "@realmaker/contracts": "workspace:*",
