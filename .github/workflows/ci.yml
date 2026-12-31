@@ -26,4 +26,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm --filter @realmaker/fixtures exec playwright-core install --with-deps --only-shell chromium
       - run: pnpm fixtures:media
+      # Un module à la fois : plusieurs tests mesurent des durées, faussées si un autre occupe la machine.
       - run: pnpm test
+        env:
+          npm_config_workspace_concurrency: 1
