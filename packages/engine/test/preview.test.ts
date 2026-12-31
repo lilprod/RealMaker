@@ -15,8 +15,12 @@ const FPS = { num: 30, den: 1 };
 let dispose = () => {};
 afterEach(() => dispose());
 
-function open(project: Project, audio: Parameters<typeof createPreviewPlayer>[0]["audio"] = silentPlayer()) {
-  const preview = createPreviewPlayer({ openMedia, audio });
+function open(
+  project: Project,
+  audio: Parameters<typeof createPreviewPlayer>[0]["audio"] = silentPlayer(),
+  read = openMedia,
+) {
+  const preview = createPreviewPlayer({ openMedia: read, audio });
   const canvas = document.createElement("canvas");
   preview.attach(canvas);
   preview.setProject(project);
@@ -104,6 +108,26 @@ describe("lecture", () => {
     audio.nowUs = 5 * S;
     await preview.play();
     expect(audio.plays).toEqual([0, frameTimeUs(100, FPS)]);
+  });
+
+  test("fichier illisible en pleine lecture : pause, et l'erreur est annoncée", async () => {
+    const audio = silentPlayer();
+    const project = projectOf([
+      mediaClip({ id: "a", startUs: 0, durationUs: S }),
+      mediaClip({ id: "b", startUs: S, durationUs: S, mediaId: "mire-h264" }),
+    ]);
+    const missing = project.media.find((m) => m.id === "mire-h264")?.storageKey;
+    const { preview, number } = open(project, audio, (key) => openMedia(key === missing ? "absent.mp4" : key));
+    const errors: unknown[] = [];
+    preview.onError((error) => errors.push(error));
+    await preview.play();
+    audio.nowUs = S / 2;
+    await expect.poll(number).toBe(15);
+    expect(errors).toEqual([]);
+    audio.nowUs = 1.5 * S;
+    await vi.waitFor(() => expect(errors.length).toBeGreaterThan(0));
+    expect(errors[0]).toMatchObject({ name: "AppError" });
+    expect(audio.playing).toBe(false);
   });
 
   test("s'arrête à la fin sur la dernière image, puis repart du début", async () => {

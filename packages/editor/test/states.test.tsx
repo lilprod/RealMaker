@@ -289,3 +289,21 @@ describe("export", () => {
     await expect.element(text("Qualité", { exact: true })).toBeVisible();
   });
 });
+
+describe("panne pendant la lecture", () => {
+  it("la lecture s'arrête et le message propose de réessayer", async () => {
+    const services = createDemoServices({ projects: [project()] });
+    let report: (error: unknown) => void = () => {};
+    services.preview.onError = (listener) => {
+      report = listener;
+      return () => {};
+    };
+    await openSample(start({ services }));
+    await click("Lire");
+    await expect.element(button("Mettre en pause")).toBeVisible();
+    report(new AppError("MEDIA_NOT_FOUND", "secret technique"));
+    await expect.element(button("Lire")).toBeVisible();
+    await expect.element(button("Réessayer")).toBeVisible();
+    expect(document.body.textContent).not.toContain("secret");
+  });
+});

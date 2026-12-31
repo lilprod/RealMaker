@@ -30,9 +30,11 @@ export interface PreviewPlayer {
   setProject(project: Project): void;
   play(): Promise<void>;
   pause(): void;
-  /** Résolu quand l'image exacte est affichée. Un appel plus récent annule le précédent. */
+  /** Résolu quand l'image exacte est affichée. Un appel plus récent rejette le précédent avec ABORTED. */
   seek(timeUs: number): Promise<void>;
   onTime(listener: (timeUs: number) => void): () => void;
+  /** Panne hors de tout appel, par exemple pendant la lecture, qui est alors déjà en pause. */
+  onError(listener: (error: unknown) => void): () => void;
   dispose(): void;
 }
 

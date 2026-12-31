@@ -163,6 +163,7 @@ export function createFakePreviewPlayer(): PreviewPlayer {
         listeners.delete(listener);
       };
     },
+    onError: () => () => {},
     dispose() {
       pause();
       listeners.clear();

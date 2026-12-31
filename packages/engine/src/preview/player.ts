@@ -27,6 +27,7 @@ type Seek = { resolve(): void; reject(error: unknown): void };
 export function createPreviewPlayer({ openMedia, audio, spawn = spawnWorker }: PreviewOptions): PreviewPlayer {
   const host = spawn({ openMedia, nextAudio: async () => null, write: async () => {}, progress() {} });
   const listeners = new Set<(timeUs: number) => void>();
+  const errorListeners = new Set<(error: unknown) => void>();
   let project: Project | null = null;
   let display: ImageBitmapRenderingContext | null = null;
   let positionUs = 0;
@@ -71,9 +72,9 @@ export function createPreviewPlayer({ openMedia, audio, spawn = spawnWorker }: P
         }
       }
     } catch (error) {
-      // Sans déplacement en attente, le contrat n'offre aucun moyen de signaler l'erreur : la lecture s'arrête.
       if (playing) pause();
-      seek?.reject(error);
+      if (seek) seek.reject(error);
+      else if (!disposed) for (const listener of errorListeners) listener(error);
       seek = null;
     } finally {
       rendering = false;
@@ -165,6 +166,13 @@ export function createPreviewPlayer({ openMedia, audio, spawn = spawnWorker }: P
       };
     },
 
+    onError(listener) {
+      errorListeners.add(listener);
+      return () => {
+        errorListeners.delete(listener);
+      };
+    },
+
     dispose() {
       if (disposed) return;
       disposed = true;
@@ -174,6 +182,7 @@ export function createPreviewPlayer({ openMedia, audio, spawn = spawnWorker }: P
       seek?.reject(aborted());
       seek = null;
       listeners.clear();
+      errorListeners.clear();
       host.terminate();
     },
   };

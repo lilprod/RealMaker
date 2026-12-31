@@ -15,3 +15,5 @@
 | 11 | Historique limité à 1 000 étapes | Mémoire bornée, sans gêne en pratique |
 | 12 | Tolérance de fin de source constante, 3 µs | Avec 1 µs, un clip entier accéléré était refusé ; avec une tolérance liée à la vitesse, le ralentir échouait |
 | 13 | Style des maquettes validé, thème clair à accent brun doré compris | Accord de l'utilisateur sur les maquettes de la phase 1 |
+| 14 | Essais iPhone d'abord dans Safari ; application Capacitor créée après la pause A | Pas de Mac disponible, et la mesure décide si l'export mobile reste web ou devient natif |
+| 15 | Windows fabriqué et essayé sur une machine Windows de GitHub | L'environnement de développement est sous Linux |

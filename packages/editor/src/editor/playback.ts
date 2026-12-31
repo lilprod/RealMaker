@@ -70,9 +70,15 @@ export function createPlayback(preview: PreviewPlayer, onError: (error: unknown)
         emit("player");
         if (playing && next >= durationUs) pause();
       });
+      const offError = preview.onError((error) => {
+        // Le lecteur s'est déjà mis en pause.
+        setPlaying(false);
+        fail(error);
+      });
       return () => {
         pause();
         unsubscribe();
+        offError();
       };
     },
     onTime(listener: TimeListener) {
