@@ -1,0 +1,82 @@
+.rm-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rm-space-2);
+  min-height: var(--rm-control-size);
+  min-width: var(--rm-control-size);
+  padding: 0 var(--rm-space-4);
+  border: var(--rm-stroke) solid transparent;
+  border-radius: var(--rm-radius-control);
+  background: transparent;
+  color: var(--rm-color-text);
+  font: inherit;
+  font-size: var(--rm-control-font);
+  font-weight: var(--rm-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--rm-duration-feedback) var(--rm-easing),
+    filter var(--rm-duration-feedback) var(--rm-easing);
+}
+.rm-button-primary {
+  background: var(--rm-color-accent);
+  color: var(--rm-color-on-accent);
+  font-weight: var(--rm-weight-semibold);
+}
+.rm-button-secondary {
+  background: var(--rm-color-raised);
+  border-color: var(--rm-color-line);
+}
+.rm-button-danger {
+  border-color: var(--rm-color-danger);
+  color: var(--rm-color-danger);
+}
+.rm-button:where(.rm-button-secondary, .rm-button-ghost, .rm-button-danger):is(:hover, [data-state="hover"]) {
+  background-image: linear-gradient(var(--rm-color-hover), var(--rm-color-hover));
+}
+.rm-button:where(.rm-button-secondary, .rm-button-ghost, .rm-button-danger):is(:active, [data-state="active"]) {
+  background-image: linear-gradient(var(--rm-color-active), var(--rm-color-active));
+}
+.rm-button-primary:is(:hover, [data-state="hover"]) {
+  filter: brightness(1.08);
+}
+.rm-button-primary:is(:active, [data-state="active"]) {
+  filter: brightness(0.92);
+}
+[data-state="focus"].rm-button {
+  outline: var(--rm-stroke-strong) solid var(--rm-color-focus);
+  outline-offset: var(--rm-focus-offset);
+}
+.rm-button:disabled {
+  opacity: var(--rm-opacity-disabled);
+  filter: none;
+  background-image: none;
+  cursor: default;
+}
+.rm-button[aria-busy="true"] {
+  cursor: progress;
+}
+.rm-icon-button {
+  padding: 0;
+  width: var(--rm-control-size);
+}
+.rm-icon-button[aria-pressed="true"] {
+  border-color: var(--rm-color-accent);
+  color: var(--rm-color-accent);
+}
+.rm-spinner {
+  width: var(--rm-icon-size);
+  height: var(--rm-icon-size);
+  border: var(--rm-stroke-strong) solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--rm-radius-full);
+  animation: rm-spin var(--rm-duration-loop) linear infinite;
+}
+@keyframes rm-spin {
+  to {
+    rotate: 1turn;
+  }
+}

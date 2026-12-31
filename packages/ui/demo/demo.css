@@ -1,0 +1,263 @@
+.demo {
+  max-width: var(--demo-page-width);
+  margin: 0 auto;
+  padding: var(--rm-space-4) calc(var(--rm-space-4) + var(--rm-safe-right)) var(--rm-space-12)
+    calc(var(--rm-space-4) + var(--rm-safe-left));
+}
+.demo h1 {
+  margin: 0;
+  font-size: var(--rm-font-28);
+  font-weight: var(--rm-weight-semibold);
+}
+.demo-section p:not([class]):not([id]) {
+  margin: 0;
+  color: var(--rm-color-text-muted);
+}
+.demo-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rm-space-4);
+}
+.demo-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rm-space-4);
+  min-width: 0;
+  margin-top: var(--rm-space-8);
+}
+.demo-section > h2 {
+  margin: 0;
+  font-size: var(--rm-font-17);
+  font-weight: var(--rm-weight-semibold);
+}
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--rm-space-4);
+}
+.demo-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--rm-space-2);
+  color: var(--rm-color-text-muted);
+}
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--demo-column-min), 100%), 1fr));
+  gap: 0 var(--rm-space-8);
+  align-items: start;
+}
+.demo-swatch {
+  width: var(--demo-swatch-size);
+  height: var(--demo-swatch-size);
+  border: var(--rm-stroke) solid var(--rm-color-control);
+  border-radius: var(--rm-radius-control);
+}
+.demo-outlined {
+  border: var(--rm-stroke) solid var(--rm-color-line);
+}
+.demo-backdrop {
+  padding: var(--rm-space-4);
+  border-radius: var(--rm-radius-panel);
+  background: var(--demo-video);
+}
+.demo-toast {
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-desktop-host {
+  container-type: inline-size;
+}
+.demo-narrow {
+  display: none;
+}
+.demo-desktop {
+  display: grid;
+  grid-template-columns: var(--demo-rail-width) minmax(0, 1fr) var(--demo-inspector-width);
+  grid-template-rows: auto var(--demo-stage-height) auto;
+  gap: var(--rm-stroke);
+  overflow: hidden;
+  border: var(--rm-stroke) solid var(--rm-color-line);
+  border-radius: var(--rm-radius-panel);
+  background: var(--rm-color-line);
+}
+@container (width < 48rem) {
+  .demo-desktop {
+    display: none;
+  }
+  .demo-narrow {
+    display: block;
+  }
+}
+.demo-bar {
+  display: flex;
+  flex: none;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rm-space-2);
+  padding: var(--rm-space-2);
+  background: var(--rm-color-surface);
+}
+.demo-bar-center {
+  display: flex;
+  align-items: center;
+  gap: var(--rm-space-1);
+}
+.demo-rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rm-space-1);
+  padding: var(--rm-space-2);
+  background: var(--rm-color-surface);
+}
+.demo-rail .rm-button {
+  justify-content: flex-start;
+}
+.demo-rail [aria-current] {
+  background: var(--rm-color-active);
+}
+.demo-stage {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--rm-color-bg);
+}
+.demo-inspector.rm-panel {
+  border-radius: 0;
+}
+.demo-preview {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-height: 0;
+  padding: var(--rm-space-3);
+}
+.demo-frame {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  padding-bottom: var(--rm-space-6);
+  background: var(--demo-video);
+}
+.demo-frame span {
+  padding: var(--rm-space-1) var(--rm-space-2);
+  border-radius: var(--rm-radius-clip);
+  background: var(--demo-caption-bg);
+  color: var(--demo-caption-text);
+  font-size: var(--rm-font-13);
+  text-align: center;
+}
+.demo-transport {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  gap: var(--rm-space-2);
+  padding-bottom: var(--rm-space-2);
+}
+.demo-timeline {
+  position: relative;
+  display: flex;
+  flex: none;
+  grid-column: 1 / -1;
+  flex-direction: column;
+  gap: var(--rm-space-1);
+  overflow: hidden;
+  padding: var(--rm-space-3) var(--rm-space-2);
+  background: var(--rm-color-surface);
+}
+.demo-track {
+  display: grid;
+  grid-template-columns: var(--demo-track-label) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--rm-space-2);
+}
+.demo-track-name {
+  overflow: hidden;
+  color: var(--rm-color-text-muted);
+  font-size: var(--rm-font-12);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.demo-lane {
+  display: flex;
+  gap: var(--rm-stroke-strong);
+  min-width: 0;
+}
+.demo-clip {
+  flex: 1;
+  min-width: 0;
+  height: var(--demo-lane-height);
+  overflow: hidden;
+  padding: 0 var(--rm-space-2);
+  border: var(--rm-stroke-strong) solid transparent;
+  border-radius: var(--rm-radius-clip);
+  background: var(--rm-color-clip);
+  font-size: var(--rm-font-12);
+  line-height: calc(var(--demo-lane-height) - 2 * var(--rm-stroke-strong));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.demo-clip-tall {
+  height: var(--demo-lane-tall);
+}
+.demo-clip-selected {
+  flex: 2;
+  border-color: var(--rm-color-accent);
+}
+.demo-wave {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--rm-color-control) 0 var(--rm-stroke-strong),
+    transparent 0 var(--rm-space-2)
+  );
+  background-size: 100% 50%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+/* La tête de lecture reste au centre de la piste. */
+.demo-playhead {
+  position: absolute;
+  top: var(--rm-space-1);
+  bottom: var(--rm-space-1);
+  left: calc(50% + var(--demo-track-label) / 2);
+  width: var(--rm-stroke-strong);
+  border-radius: var(--rm-radius-full);
+  background: var(--rm-color-accent);
+}
+
+.demo-phones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--rm-space-6);
+}
+.demo-phone {
+  width: min(var(--demo-phone-width), 100%);
+  height: var(--demo-phone-height);
+  overflow: hidden;
+  border: var(--rm-stroke) solid var(--rm-color-control);
+  border-radius: var(--rm-radius-panel);
+}
+.demo-toolbar {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: var(--rm-space-2) var(--rm-space-2) calc(var(--rm-space-2) + var(--rm-safe-bottom));
+  background: var(--rm-color-surface);
+}
+.demo-toolbar .rm-button {
+  flex-direction: column;
+  gap: var(--rm-space-1);
+  padding: var(--rm-space-1);
+  font-size: var(--rm-font-12);
+}

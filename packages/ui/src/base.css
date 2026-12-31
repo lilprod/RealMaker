@@ -1,0 +1,33 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--rm-color-bg);
+  color: var(--rm-color-text);
+  font-family: var(--rm-font-family);
+  font-size: var(--rm-font-15);
+  line-height: var(--rm-line-height);
+}
+/* Un thème posé sur un sous-arbre doit aussi recolorer son texte. */
+[data-theme] {
+  color: var(--rm-color-text);
+}
+:focus-visible {
+  outline: var(--rm-stroke-strong) solid var(--rm-color-focus);
+  outline-offset: var(--rm-focus-offset);
+}
+svg.lucide {
+  width: var(--rm-icon-size);
+  height: var(--rm-icon-size);
+  flex: none;
+  stroke-width: var(--rm-icon-stroke);
+}
+.rm-visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

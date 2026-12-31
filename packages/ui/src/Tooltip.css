@@ -1,0 +1,15 @@
+.rm-tooltip-anchor {
+  display: inline-flex;
+}
+.rm-tooltip {
+  max-width: var(--rm-tooltip-width);
+  padding: var(--rm-space-1) var(--rm-space-2);
+  overflow: visible;
+  border-radius: var(--rm-radius-clip);
+  font-size: var(--rm-font-12);
+}
+.rm-tooltip kbd {
+  margin-inline-start: var(--rm-space-2);
+  color: var(--rm-color-text-muted);
+  font: inherit;
+}

@@ -1,0 +1,30 @@
+/* Surface flottante : opaque par défaut ; le flou, coûteux, est réservé aux pointeurs fins. */
+.rm-floating {
+  border: var(--rm-stroke) solid var(--rm-color-line);
+  border-radius: var(--rm-radius-panel);
+  background: var(--rm-color-raised);
+  color: var(--rm-color-text);
+  box-shadow: var(--rm-shadow);
+}
+/* Annule les styles par défaut du navigateur pour popover. */
+.rm-floating[popover] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  scroll-margin-top: var(--rm-space-1);
+}
+/* data-rm-playing : posé par l'éditeur pendant la lecture, jamais de flou au-dessus de la vidéo qui joue. */
+@media (hover: hover) and (pointer: fine) {
+  :root:not([data-rm-playing]) .rm-floating {
+    background: var(--rm-color-float);
+    -webkit-backdrop-filter: blur(var(--rm-blur));
+    backdrop-filter: blur(var(--rm-blur));
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root .rm-floating.rm-floating {
+    background: var(--rm-color-raised);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

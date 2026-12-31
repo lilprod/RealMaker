@@ -1,0 +1,124 @@
+/* Seul fichier où s'écrivent couleurs, tailles, espacements, rayons et durées. */
+:root {
+  /* Sans attribut, le thème suit le système ; data-theme le force (l'éditeur pose « dark »). */
+  color-scheme: light dark;
+
+  /* Fonds : fenêtre, panneau, élément surélevé */
+  --rm-color-bg: light-dark(#ececef, #0b0b0d);
+  --rm-color-surface: light-dark(#f7f7f8, #141416);
+  --rm-color-raised: light-dark(#ffffff, #1c1c1f);
+  --rm-color-text: light-dark(#1d1d1f, #f5f5f7);
+  --rm-color-text-muted: light-dark(#55555b, #a1a1a6);
+  --rm-color-accent: light-dark(#855a1e, #e3b677);
+  --rm-color-on-accent: light-dark(#ffffff, #0b0b0d);
+  --rm-color-danger: light-dark(#b3261e, #ff6961);
+  /* Filet décoratif (sans exigence de contraste) et contour de contrôle (3:1) */
+  --rm-color-line: light-dark(#d8d8dd, #2c2c30);
+  --rm-color-control: light-dark(#77777e, #737378);
+  --rm-color-hover: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.07));
+  --rm-color-active: light-dark(rgb(0 0 0 / 0.11), rgb(255 255 255 / 0.13));
+  --rm-color-focus: light-dark(#1d1d1f, #f5f5f7);
+  --rm-color-scrim: light-dark(rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.6));
+  --rm-color-float: light-dark(rgb(255 255 255 / 0.92), rgb(28 28 31 / 0.92));
+  --rm-color-shadow: light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.5));
+  /* Clip de la timeline, distinct de la surface dans les deux thèmes */
+  --rm-color-clip: light-dark(#dcdce1, #27272b);
+  /* La zone vidéo reste noire dans les deux thèmes. */
+  --rm-color-preview: #000000;
+
+  --rm-font-family: system-ui, "Inter Variable", sans-serif;
+  --rm-font-12: 0.75rem;
+  --rm-font-13: 0.8125rem;
+  --rm-font-15: 0.9375rem;
+  --rm-font-17: 1.0625rem;
+  --rm-font-22: 1.375rem;
+  --rm-font-28: 1.75rem;
+  --rm-font-40: 2.5rem;
+  --rm-weight-regular: 400;
+  --rm-weight-medium: 500;
+  --rm-weight-semibold: 600;
+  --rm-line-height: 1.4;
+
+  --rm-space-1: 0.25rem;
+  --rm-space-2: 0.5rem;
+  --rm-space-3: 0.75rem;
+  --rm-space-4: 1rem;
+  --rm-space-5: 1.25rem;
+  --rm-space-6: 1.5rem;
+  --rm-space-8: 2rem;
+  --rm-space-12: 3rem;
+
+  --rm-radius-clip: 0.375rem;
+  --rm-radius-control: 0.625rem;
+  --rm-radius-panel: 1rem;
+  --rm-radius-full: 999px;
+
+  --rm-duration-feedback: 120ms;
+  --rm-duration-panel: 240ms;
+  --rm-duration-loop: 1400ms;
+  --rm-easing: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Cible à la souris ; le bloc tactile plus bas la porte à 44 px. */
+  --rm-control-size: 2rem;
+  --rm-control-font: var(--rm-font-13);
+  --rm-input-font: var(--rm-font-13);
+  --rm-icon-size: 1rem;
+  --rm-icon-size-large: 2.5rem;
+  --rm-icon-stroke: 1.5;
+  --rm-stroke: 1px;
+  --rm-stroke-strong: 2px;
+  --rm-focus-offset: 2px;
+  --rm-thumb-size: 1rem;
+  --rm-track-size: 0.25rem;
+  --rm-menu-width: 14rem;
+  --rm-tooltip-width: 16rem;
+  --rm-dialog-width: 26rem;
+  --rm-toast-width: 26rem;
+  /* L'éditeur le relève pour dégager sa barre d'outils. */
+  --rm-toast-offset: var(--rm-space-4);
+  --rm-field-number-width: 4.5rem;
+  --rm-sheet-max-height: 26rem;
+  --rm-preview-min-height: 30%;
+  --rm-blur: 20px;
+  --rm-shadow: 0 0.5rem 2rem var(--rm-color-shadow);
+  --rm-opacity-disabled: 0.4;
+
+  --rm-safe-top: env(safe-area-inset-top, 0px);
+  --rm-safe-right: env(safe-area-inset-right, 0px);
+  --rm-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --rm-safe-left: env(safe-area-inset-left, 0px);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* data-rm-touch force les cibles tactiles (maquette, tests). */
+@media (pointer: coarse) {
+  :root {
+    --rm-control-size: 2.75rem;
+    --rm-control-font: var(--rm-font-15);
+    /* En dessous de 16 px, iOS zoome sur le champ à la saisie. */
+    --rm-input-font: var(--rm-font-17);
+    --rm-icon-size: 1.25rem;
+    --rm-thumb-size: 1.5rem;
+  }
+}
+[data-rm-touch] {
+  --rm-control-size: 2.75rem;
+  --rm-control-font: var(--rm-font-15);
+  --rm-input-font: var(--rm-font-17);
+  --rm-icon-size: 1.25rem;
+  --rm-thumb-size: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rm-duration-feedback: 0ms;
+    --rm-duration-panel: 0ms;
+    --rm-duration-loop: 0ms;
+  }
+}

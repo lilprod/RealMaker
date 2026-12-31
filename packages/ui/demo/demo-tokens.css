@@ -1,0 +1,18 @@
+/* Dimensions et fausses images propres à la démonstration. */
+:root {
+  --demo-page-width: 80rem;
+  --demo-column-min: 20rem;
+  --demo-swatch-size: 3rem;
+  --demo-rail-width: 9rem;
+  --demo-inspector-width: 17rem;
+  --demo-stage-height: 26rem;
+  --demo-phone-width: 24.375rem;
+  --demo-phone-height: 48rem;
+  --demo-track-label: 5rem;
+  --demo-lane-height: 1.75rem;
+  --demo-lane-tall: 3rem;
+  /* Seule la « vidéo » est colorée à l'écran. */
+  --demo-video: linear-gradient(160deg, #2b5f8f 0%, #5d9a8b 45%, #d98e5f 100%);
+  --demo-caption-bg: rgb(0 0 0 / 0.7);
+  --demo-caption-text: #ffffff;
+}

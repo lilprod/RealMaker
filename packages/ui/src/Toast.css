@@ -1,0 +1,25 @@
+.rm-toast-region {
+  position: fixed;
+  z-index: 1;
+  left: 50%;
+  bottom: calc(var(--rm-toast-offset) + var(--rm-safe-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: var(--rm-space-2);
+  width: min(var(--rm-toast-width), calc(100vw - var(--rm-space-8)));
+  translate: -50%;
+}
+.rm-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--rm-space-2);
+  padding: var(--rm-space-2) var(--rm-space-2) var(--rm-space-2) var(--rm-space-4);
+  font-size: var(--rm-control-font);
+}
+.rm-toast-message {
+  flex: 1;
+  min-width: 0;
+}
+.rm-toast-alert {
+  color: var(--rm-color-danger);
+}

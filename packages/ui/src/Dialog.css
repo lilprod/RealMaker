@@ -1,0 +1,37 @@
+.rm-dialog {
+  position: fixed;
+  /* Centré dans la zone visible, donc au-dessus du clavier. */
+  top: var(--rm-viewport-top, 0);
+  bottom: auto;
+  width: min(var(--rm-dialog-width), calc(100vw - var(--rm-space-8)));
+  height: fit-content;
+  max-height: calc(var(--rm-viewport-height, 100dvh) - var(--rm-safe-top) - var(--rm-safe-bottom) - var(--rm-space-8));
+  margin: auto;
+  translate: 0 calc((var(--rm-viewport-height, 100dvh) - 100%) / 2);
+  padding: 0;
+  overflow: auto;
+}
+.rm-dialog::backdrop {
+  background: var(--rm-color-scrim);
+}
+.rm-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rm-space-4);
+  padding: var(--rm-space-6);
+}
+.rm-dialog h2 {
+  margin: 0;
+  font-size: var(--rm-font-17);
+  font-weight: var(--rm-weight-semibold);
+}
+.rm-dialog p {
+  margin: 0;
+  color: var(--rm-color-text-muted);
+}
+.rm-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--rm-space-2);
+}

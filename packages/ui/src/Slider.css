@@ -1,0 +1,78 @@
+.rm-slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: var(--rm-space-2);
+  font-size: var(--rm-control-font);
+}
+.rm-slider-disabled {
+  opacity: var(--rm-opacity-disabled);
+}
+.rm-slider-value {
+  display: flex;
+  align-items: center;
+  gap: var(--rm-space-1);
+  color: var(--rm-color-text-muted);
+}
+.rm-slider-reset.rm-button:disabled {
+  visibility: hidden;
+}
+.rm-slider .rm-slider-number {
+  width: var(--rm-field-number-width);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.rm-slider-track-area {
+  position: relative;
+  grid-column: 1 / -1;
+  height: var(--rm-control-size);
+  cursor: pointer;
+  /* Le défilement vertical reste possible au doigt. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Invisible mais focalisable : clavier et lecteurs d'écran passent par lui, le pointeur par la zone. */
+.rm-slider-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.rm-slider-track {
+  position: absolute;
+  top: calc(50% - var(--rm-track-size) / 2);
+  left: 0;
+  right: 0;
+  height: var(--rm-track-size);
+  border-radius: var(--rm-radius-full);
+  background: var(--rm-color-control);
+  overflow: hidden;
+}
+.rm-slider-fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--rm-thumb-size) / 2 + var(--rm-ratio) * (100% - var(--rm-thumb-size)));
+  background: var(--rm-color-text);
+}
+.rm-slider-thumb {
+  position: absolute;
+  top: calc(50% - var(--rm-thumb-size) / 2);
+  left: calc(var(--rm-ratio) * (100% - var(--rm-thumb-size)));
+  width: var(--rm-thumb-size);
+  height: var(--rm-thumb-size);
+  border-radius: var(--rm-radius-full);
+  background: var(--rm-color-text);
+  box-shadow: 0 0 0 var(--rm-stroke) var(--rm-color-surface);
+}
+.rm-slider-range:focus-visible ~ .rm-slider-thumb,
+[data-state="focus"] .rm-slider-thumb {
+  outline: var(--rm-stroke-strong) solid var(--rm-color-focus);
+  outline-offset: var(--rm-focus-offset);
+}
+.rm-slider-disabled .rm-slider-track-area {
+  cursor: default;
+}

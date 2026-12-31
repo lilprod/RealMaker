@@ -1,0 +1,52 @@
+.rm-progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--rm-space-2);
+  font-size: var(--rm-control-font);
+}
+.rm-progress-value {
+  color: var(--rm-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.rm-progress-track {
+  grid-column: 1 / -1;
+  height: var(--rm-track-size);
+  overflow: hidden;
+  border-radius: var(--rm-radius-full);
+  background: var(--rm-color-control);
+}
+.rm-progress-track span {
+  display: block;
+  height: 100%;
+  width: calc(var(--rm-ratio) * 100%);
+  background: var(--rm-color-text);
+  transition: width var(--rm-duration-panel) linear;
+}
+.rm-progress-indeterminate span {
+  width: 35%;
+  animation: rm-slide var(--rm-duration-loop) var(--rm-easing) infinite;
+}
+.rm-progress-cancel {
+  grid-column: 2;
+}
+/* Sans mouvement, une barre hachurée sur toute la largeur : un tronçon figé passerait pour un avancement. */
+@media (prefers-reduced-motion: reduce) {
+  .rm-progress-indeterminate span {
+    width: 100%;
+    animation: none;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--rm-color-text) 0 var(--rm-space-2),
+      transparent 0 var(--rm-space-4)
+    );
+  }
+}
+@keyframes rm-slide {
+  from {
+    translate: -100%;
+  }
+  to {
+    translate: 290%;
+  }
+}

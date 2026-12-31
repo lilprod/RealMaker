@@ -1,0 +1,73 @@
+.rm-mobile {
+  position: fixed;
+  top: var(--rm-viewport-top, 0);
+  left: 0;
+  right: 0;
+  height: var(--rm-viewport-height, 100dvh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--rm-color-bg);
+  padding: var(--rm-safe-top) var(--rm-safe-right) 0 var(--rm-safe-left);
+}
+.rm-mobile-contained {
+  position: relative;
+  top: 0;
+  height: 100%;
+}
+.rm-mobile-preview {
+  flex: 1 1 0;
+  min-height: var(--rm-preview-min-height);
+}
+.rm-sheet {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  max-height: var(--rm-sheet-max-height);
+  border-top: var(--rm-stroke) solid var(--rm-color-line);
+  border-radius: var(--rm-radius-panel) var(--rm-radius-panel) 0 0;
+  background: var(--rm-color-surface);
+  animation: rm-sheet-in var(--rm-duration-panel) var(--rm-easing);
+}
+.rm-sheet:focus-visible {
+  outline-offset: calc(-1 * var(--rm-stroke-strong));
+}
+.rm-sheet-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rm-space-2);
+  padding: var(--rm-space-2) var(--rm-space-2) 0 var(--rm-space-4);
+}
+.rm-sheet-header h2 {
+  margin: 0;
+  font-size: var(--rm-font-15);
+  font-weight: var(--rm-weight-semibold);
+}
+.rm-sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rm-space-4);
+  min-height: 0;
+  padding: var(--rm-space-2) var(--rm-space-4) calc(var(--rm-space-4) + var(--rm-safe-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.rm-sheet-body > * {
+  flex: none;
+}
+.rm-sheet-body:focus-visible {
+  outline-offset: calc(-1 * var(--rm-stroke-strong));
+}
+/* Clavier ouvert : la zone sous l'écran ne concerne plus la feuille. */
+.rm-mobile[data-rm-keyboard] .rm-sheet-body {
+  padding-bottom: var(--rm-space-4);
+}
+@keyframes rm-sheet-in {
+  from {
+    translate: 0 var(--rm-space-8);
+    opacity: 0;
+  }
+}
