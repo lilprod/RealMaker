@@ -17,3 +17,4 @@
 | 13 | Style des maquettes validé, thème clair à accent brun doré compris | Accord de l'utilisateur sur les maquettes de la phase 1 |
 | 14 | Essais iPhone d'abord dans Safari ; application Capacitor créée après la pause A | Pas de Mac disponible, et la mesure décide si l'export mobile reste web ou devient natif |
 | 15 | Windows fabriqué et essayé sur une machine Windows de GitHub | L'environnement de développement est sous Linux |
+| 16 | Page de mesure publiée seule sur Vercel (projet `realmaker-mesure`), sans connexion exigée, depuis un commit fixé | Accord de l'utilisateur pour la mesure sur iPhone ; à supprimer après la pause A |
